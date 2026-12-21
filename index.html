@@ -553,26 +553,6 @@
 		    // Convert to JSON string (this is what gets encoded in QR)
 		    return JSON.stringify(qrData);
 		}
-		// 📊 Track Reservation to Server (JSON Logger)
-        async function logReservationToServer(hotelName, guestName, checkIn, checkOut) {
-          const payload = {
-            hotel_name: hotelName,
-            guest_name: guestName,
-            check_in: checkIn,
-            check_out: checkOut
-          };
-
-          try {
-            await fetch('log_reservation.php', {
-               method: 'POST',
-               headers: { 'Content-Type': 'application/json' },
-               body: JSON.stringify(payload)
-            });
-            console.log("✅ Reservation logged to server.");
-          } catch (error) {
-            console.warn("⚠️ Failed to log reservation:", error);
-          }
-        }
 
 		// Converts an SVG string to a data URL (PNG) for jsPDF
 		async function svgToPng(svgString, width = 24, height = 24, fillColor = 'black') {
@@ -919,14 +899,6 @@
 		    doc.text("Thank you for your reservation!", 105, 278, null, null, 'center');
 		    doc.text("Please present this confirmation at check-in", 105, 282, null, null, 'center');
 		    doc.text("© 2023 Hotel Reservation System", 105, 286, null, null, 'center');
-
-			// 📊 Trigger the tracking logger
-            logReservationToServer(
-              currentHotel.hotelname, 
-              document.getElementById('guestName').value, 
-              document.getElementById('modalCheckIn').value, 
-              document.getElementById('modalCheckOut').value
-            );
 
 		    // Check which PDF style is selected
 			// ✅ SAFE: Check by ID (100% reliable)
